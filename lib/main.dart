@@ -21,16 +21,16 @@ class MyApp extends StatelessWidget {
         BlocProvider<TodoSearchCubit>(create: (context) => TodoSearchCubit()),
         BlocProvider<ActiveTodoCountCubit>(
           create: (context) => ActiveTodoCountCubit(
-            initialActiveTodoCount: context.read<TodoListCubit>().state.todo.length,
-            todoListCubit: BlocProvider.of<TodoListCubit>(context),
+            initialActiveTodoCount: context
+                .read<TodoListCubit>()
+                .state
+                .todo
+                .length,
           ),
         ),
         BlocProvider<FilteredTodoCubit>(
           create: (context) => FilteredTodoCubit(
             initialTodo: context.read<TodoListCubit>().state.todo,
-            todoFilterCubit: BlocProvider.of<TodoFilterCubit>(context),
-            todoListCubit: BlocProvider.of<TodoListCubit>(context),
-            todoSearchCubit: BlocProvider.of<TodoSearchCubit>(context),
           ),
         ),
       ],
