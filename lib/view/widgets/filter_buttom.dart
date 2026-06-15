@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:todo_cubit/cubits/todo_filter/todo_filter_cubit.dart';
+import 'package:todo_cubit/state_management/blocs/todo_filter/todo_filter_bloc.dart';
 import 'package:todo_cubit/models/todo_model.dart';
 
 class FilterButton extends StatelessWidget {
@@ -10,11 +10,11 @@ class FilterButton extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final currentFilter = context.watch<TodoFilterCubit>().state.filter;
+    final currentFilter = context.watch<TodoFilterBloc>().state.filter;
 
     return TextButton(
       onPressed: () {
-        context.read<TodoFilterCubit>().changeFilter(filter);
+        context.read<TodoFilterBloc>().add(ChangeFilterEvent(newFilter: filter));
       },
       child: Text(
         filter == Filter.all

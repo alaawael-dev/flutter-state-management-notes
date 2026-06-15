@@ -1,7 +1,10 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:todo_cubit/cubits/cubits.dart';
-import 'package:todo_cubit/cubits/todo_search/todo_search_cubit.dart';
+import 'package:todo_cubit/state_management/blocs/active_todo_count/active_todo_count_bloc.dart';
+import 'package:todo_cubit/state_management/blocs/filtered_todo/filtered_todo_bloc.dart';
+import 'package:todo_cubit/state_management/blocs/todo_filter/todo_filter_bloc.dart';
+import 'package:todo_cubit/state_management/blocs/todo_list/todo_list_bloc.dart';
+import 'package:todo_cubit/state_management/blocs/todo_search/todo_search_bloc.dart';
 import 'package:todo_cubit/view/pages/todo_page.dart';
 
 void main() {
@@ -16,21 +19,25 @@ class MyApp extends StatelessWidget {
   Widget build(BuildContext context) {
     return MultiBlocProvider(
       providers: [
-        BlocProvider<TodoFilterCubit>(create: (context) => TodoFilterCubit()),
-        BlocProvider<TodoListCubit>(create: (context) => TodoListCubit()),
-        BlocProvider<TodoSearchCubit>(create: (context) => TodoSearchCubit()),
-        BlocProvider<ActiveTodoCountCubit>(
-          create: (context) => ActiveTodoCountCubit(
+        BlocProvider<TodoFilterBloc>(create: (context) => TodoFilterBloc()),
+        BlocProvider<TodoListBloc>(create: (context) => TodoListBloc()),
+        BlocProvider<TodoSearchBloc>(create: (context) => TodoSearchBloc()),
+        BlocProvider<ActiveTodoCountBloc>(
+          create: (context) => ActiveTodoCountBloc(
             initialActiveTodoCount: context
-                .read<TodoListCubit>()
+                .read<TodoListBloc>()
                 .state
                 .todo
                 .length,
+            todoListBloc: BlocProvider.of<TodoListBloc>(context),
           ),
         ),
-        BlocProvider<FilteredTodoCubit>(
-          create: (context) => FilteredTodoCubit(
-            initialTodo: context.read<TodoListCubit>().state.todo,
+        BlocProvider<FilteredTodoBloc>(
+          create: (context) => FilteredTodoBloc(
+            initialTodo: context.read<TodoListBloc>().state.todo,
+            todoFilterBloc: BlocProvider.of<TodoFilterBloc>(context),
+            todoListBloc: BlocProvider.of<TodoListBloc>(context),
+            todoSearchBloc: BlocProvider.of<TodoSearchBloc>(context),
           ),
         ),
       ],

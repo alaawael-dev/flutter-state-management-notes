@@ -7,7 +7,7 @@ class TodoSearchState extends Equatable {
   TodoSearchState({required this.searchTerm});
 
   factory TodoSearchState.initial() {
-    return TodoSearchState(searchTerm: "");
+    return TodoSearchState(searchTerm: '');
   }
 
   TodoSearchState copyWith({String? searchTerm}) {
@@ -20,4 +20,3 @@ class TodoSearchState extends Equatable {
   @override
   List<Object> get props => [searchTerm];
 }
-

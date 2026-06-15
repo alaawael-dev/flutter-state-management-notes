@@ -14,9 +14,8 @@ class ChangeFilterEvent extends TodoFilterEvent {
   ChangeFilterEvent({required this.newFilter});
 
   @override
-  String toString() => 'ChangeFilterEvent(newFilter: $newFilter)';
+  String toString() => 'changeFilterEvent(newFilter: $newFilter)';
 
   @override
   List<Object> get props => [newFilter];
-
 }

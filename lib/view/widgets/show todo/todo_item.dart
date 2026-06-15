@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:todo_cubit/cubits/cubits.dart';
+import 'package:todo_cubit/state_management/blocs/todo_list/todo_list_bloc.dart';
+import 'package:todo_cubit/state_management/cubits/cubits.dart';
 import 'package:todo_cubit/models/todo_model.dart';
 
 class TodoItem extends StatefulWidget {
@@ -56,9 +57,11 @@ class _TodoItemState extends State<TodoItem> {
                         setState(() {
                           _error = textController.text.isEmpty ? true : false;
                           if (!_error) {
-                            context.read<TodoListCubit>().editTodo(
-                              widget.todo.id,
-                              textController.text,
+                            context.read<TodoListBloc>().add(
+                              EditTodoEvent(
+                                id: widget.todo.id,
+                                desc: textController.text,
+                              ),
                             );
                             Navigator.pop(context);
                           }
@@ -76,7 +79,7 @@ class _TodoItemState extends State<TodoItem> {
       leading: Checkbox(
         value: widget.todo.completed,
         onChanged: (bool? checked) {
-          context.read<TodoListCubit>().toggleTodo(widget.todo.id);
+          context.read<TodoListBloc>().add(ToggleTodoEvent(id: widget.todo.id));
         },
       ),
       title: Text(widget.todo.description),

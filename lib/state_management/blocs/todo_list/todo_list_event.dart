@@ -9,28 +9,28 @@ sealed class TodoListEvent extends Equatable {
 }
 
 class AddTodoEvent extends TodoListEvent {
-  final String todoDesc;
+  final String desc;
 
-  AddTodoEvent({required this.todoDesc});
-
-  @override
-  String toString() => 'AddTodoEvent(todoDesc: $todoDesc)';
+  AddTodoEvent({required this.desc});
 
   @override
-  List<Object> get props => [todoDesc];
+  String toString() => 'AddTodoEvent(desc: $desc)';
+
+  @override
+  List<Object> get props => [desc];
 }
 
 class EditTodoEvent extends TodoListEvent {
-  final String todoDesc;
   final String id;
+  final String desc;
 
-  EditTodoEvent({required this.todoDesc, required this.id});
-
-  @override
-  String toString() => 'EditTodoEvent(todoDesc: $todoDesc, id: $id)';
+  EditTodoEvent({required this.id, required this.desc});
 
   @override
-  List<Object> get props => [todoDesc, id];
+  String toString() => 'EditTodoEvent(id: $id, desc: $desc)';
+
+  @override
+  List<Object> get props => [id, desc];
 }
 
 class RemoveTodoEvent extends TodoListEvent {
@@ -55,5 +55,4 @@ class ToggleTodoEvent extends TodoListEvent {
 
   @override
   List<Object> get props => [id];
-
 }

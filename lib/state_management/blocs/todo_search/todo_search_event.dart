@@ -9,14 +9,13 @@ sealed class TodoSearchEvent extends Equatable {
 }
 
 class SetSearchTermEvent extends TodoSearchEvent {
-  final String newSearchTerm;
+  final String newTerm;
 
-  SetSearchTermEvent({required this.newSearchTerm});
-
-  @override
-  String toString() => 'SetSearchTermEvent(newSearchTerm: $newSearchTerm)';
+  SetSearchTermEvent({required this.newTerm});
 
   @override
-  List<Object> get props => [newSearchTerm];
+  String toString() => 'SetSearchTermEvent(newTerm: $newTerm)';
 
+  @override
+  List<Object> get props => [newTerm];
 }

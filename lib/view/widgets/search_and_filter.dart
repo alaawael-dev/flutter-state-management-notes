@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:todo_cubit/cubits/cubits.dart';
+import 'package:todo_cubit/state_management/blocs/todo_filter/todo_filter_bloc.dart';
+import 'package:todo_cubit/state_management/blocs/todo_search/todo_search_bloc.dart';
 import 'package:todo_cubit/models/todo_model.dart';
 
 class SearchAndFilter extends StatelessWidget {
@@ -19,7 +20,7 @@ class SearchAndFilter extends StatelessWidget {
           ),
           onChanged: (String? newSearchTerm) {
             if (newSearchTerm != null) {
-              context.read<TodoSearchCubit>().setSearchTerm(newSearchTerm);
+              context.read<TodoSearchBloc>().add(SetSearchTermEvent(newTerm: newSearchTerm));
             }
           },
         ),
@@ -38,7 +39,7 @@ class SearchAndFilter extends StatelessWidget {
   Widget filterButton(BuildContext context, Filter filter) {
     return TextButton(
       onPressed: () {
-        context.read<TodoFilterCubit>().changeFilter(filter);
+        context.read<TodoFilterBloc>().add(ChangeFilterEvent(newFilter: filter));
       },
       child: Text(
         filter == Filter.all
@@ -52,7 +53,7 @@ class SearchAndFilter extends StatelessWidget {
   }
 
   Color textColor(BuildContext context, Filter filter) {
-    final currentFilter = context.watch<TodoFilterCubit>().state.filter;
+    final currentFilter = context.watch<TodoFilterBloc>().state.filter;
     return currentFilter == filter ? Colors.blue : Colors.grey;
   }
 

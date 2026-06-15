@@ -7,7 +7,7 @@ part 'todo_search_state.dart';
 class TodoSearchBloc extends Bloc<TodoSearchEvent, TodoSearchState> {
   TodoSearchBloc() : super(TodoSearchState.initial()) {
     on<SetSearchTermEvent>((event, emit) {
-      emit(state.copyWith(searchTerm: event.newSearchTerm));
+      emit(state.copyWith(searchTerm: event.newTerm));
     });
   }
 }

@@ -1,6 +1,5 @@
 part of 'active_todo_count_bloc.dart';
 
-
 class ActiveTodoCountState extends Equatable {
   final int activeCount;
 

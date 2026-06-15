@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:todo_cubit/cubits/cubits.dart';
+import 'package:todo_cubit/state_management/blocs/todo_list/todo_list_bloc.dart';
 
 class CreateTodo extends StatefulWidget {
   CreateTodo({super.key});
@@ -25,7 +25,7 @@ class _CreateTodoState extends State<CreateTodo> {
       decoration: InputDecoration(labelText: "What To Do?"),
       onSubmitted: (String? todoDesc) {
         if (todoDesc != null && todoDesc.trim().isNotEmpty) {
-          context.read<TodoListCubit>().addTodo(todoDesc);
+          context.read<TodoListBloc>().add(AddTodoEvent(desc: todoDesc));
           newTodoController.clear();
         }
       },

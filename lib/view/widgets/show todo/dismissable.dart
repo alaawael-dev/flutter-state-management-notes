@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:todo_cubit/cubits/todo_list/todo_list_cubit.dart';
+import 'package:todo_cubit/state_management/blocs/todo_list/todo_list_bloc.dart';
 import 'package:todo_cubit/models/todo_model.dart';
 import 'package:todo_cubit/view/widgets/show%20todo/show_background.dart';
 import 'package:todo_cubit/view/widgets/show%20todo/todo_item.dart';
@@ -17,7 +17,7 @@ class DismissibleTodoItem extends StatelessWidget {
       background: const ShowBackground(direction: 0),
       secondaryBackground: const ShowBackground(direction: 1),
       onDismissed: (_) {
-        context.read<TodoListCubit>().removeTodo(todo);
+        context.read<TodoListBloc>().add(RemoveTodoEvent(todo: todo));
       },
       confirmDismiss: (_) {
         return showDialog(
